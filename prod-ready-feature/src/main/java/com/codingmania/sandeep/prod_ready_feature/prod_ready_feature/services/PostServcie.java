@@ -1,0 +1,13 @@
+package com.codingmania.sandeep.prod_ready_feature.prod_ready_feature.services;
+
+import com.codingmania.sandeep.prod_ready_feature.prod_ready_feature.dto.PostDTO;
+
+import java.util.List;
+
+public interface PostServcie {
+    List<PostDTO> getAllPosts();
+
+    PostDTO createNewPost(PostDTO inputPost);
+
+    PostDTO getPostById(Long postId);
+}
