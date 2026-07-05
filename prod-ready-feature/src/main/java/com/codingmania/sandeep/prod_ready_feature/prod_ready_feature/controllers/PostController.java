@@ -30,4 +30,10 @@ public class PostController {
         return postService.getPostById(postId);
     }
 
+
+    @PutMapping("{postId}")
+    public PostDTO updatePost(@RequestBody PostDTO inputPost,@PathVariable Long postId ) {
+        return postService.updatePost(inputPost, postId);
+
+    }
 }

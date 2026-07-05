@@ -6,7 +6,9 @@ import com.codingmania.sandeep.prod_ready_feature.prod_ready_feature.exception.R
 import com.codingmania.sandeep.prod_ready_feature.prod_ready_feature.repositories.PostRepository;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
+import org.springframework.ui.Model;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -40,5 +42,17 @@ private final ModelMapper modelMapper;
         PostEntity getEntity = postRepository.findById(postId)
                 .orElseThrow(() -> new ResourcceNotFoundException("Post not found with id " + postId));
         return modelMapper.map(getEntity, PostDTO.class);
+    }
+
+    @Override
+    public PostDTO updatePost(PostDTO inputPost, Long postId) {
+        inputPost.setId(postId);
+        PostEntity geOldtEntity = postRepository.findById(postId)
+                .orElseThrow(() -> new ResourcceNotFoundException("Post not found with id " + postId));
+        modelMapper.map(inputPost, PostEntity.class);
+        modelMapper.map(inputPost,geOldtEntity);
+        postRepository.save(geOldtEntity);
+        return modelMapper.map(geOldtEntity, PostDTO.class);
+
     }
 }
